@@ -1,6 +1,6 @@
 # MS-Exposome v1.0 使用手册
 
-[返回项目首页](../README.md) · [English guide](Manual-en.md)
+[中文项目首页](../README.zh-CN.md) · [English guide](Manual-en.md)
 
 **GC–HRMS  /  LC–HRMS** · 化学暴露组分析桌面程序与命令行
 
@@ -40,7 +40,7 @@
 
 | 模块 | 所需组件与首次使用 |
 | --- | --- |
-| GC–EI | 支持 AVX 的 x64 CPU、Microsoft VC++ x64 运行库、NEIMS 权重及随包 CPU 后端。外置权重版须在设置中选择有权使用的原始权重。无需 GPU。 |
+| GC–EI | 需要支持 AVX 的 x64 CPU 和 Microsoft VC++ x64 运行库。Windows v1.0 包含 NEIMS CPU 后端与预训练权重，无需另行下载或使用 GPU。 |
 | GC RI | 安装或选择 64 位 Java 8。模型文件位于 models/ri，RI 页会核对 Java 主版本。 |
 | LC–HRMS | 配置 patRoon 3.1.0 配套 Rscript 和外部算法。默认示例使用 OpenMS、GenForm、MetFrag 和本地 PubChemLite。 |
 | GNPS | 安装或选择 MZmine 4.9.14，并用个人账户在官方窗口登录。建网任务由用户在 GNPS 网站提交。 |

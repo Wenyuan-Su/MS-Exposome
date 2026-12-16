@@ -40,7 +40,7 @@ The launcher creates a private Python 3.11 environment from the included runtime
 
 | Workflow | Requirements and first use |
 | --- | --- |
-| GC–EI | An AVX-capable x64 CPU, Microsoft VC++ x64 runtime, NEIMS weights and the included CPU backend. With the external-checkpoint edition, select an authorized copy of the original weights. No GPU is required. |
+| GC–EI | Requires an AVX-capable x64 processor and the Microsoft Visual C++ x64 runtime. The Windows v1.0 release includes the NEIMS CPU backend and pretrained weights. No GPU is required. |
 | GC RI | Install or select 64-bit Java 8. The model is supplied in models/ri. The RI page checks the Java major version. |
 | LC–HRMS | Configure the Rscript supplied with patRoon 3.1.0 and the selected engines. The example uses OpenMS, GenForm, MetFrag and local PubChemLite. |
 | GNPS | Install or locate MZmine 4.9.14 and sign in through its official window. Submit network jobs separately on GNPS. |
