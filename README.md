@@ -2,20 +2,20 @@
 
 [**Download v1.0 for Windows x64**](https://github.com/Wenyuan-Su/MS-Exposome/releases/download/v1.0/MS-Exposome-v1.0-Windows-x64.zip) · [User guide](docs/Manual-en.md) · [Video tutorial](https://github.com/Wenyuan-Su/MS-Exposome/releases/download/v1.0/MS-Exposome-Tutorial.mp4) · [Release notes](https://github.com/Wenyuan-Su/MS-Exposome/releases/tag/v1.0) · [中文说明](README.zh-CN.md)
 
-MS-Exposome v1.0 was developed to facilitate the structural annotation of unknown compounds in high-resolution mass spectrometry (HRMS) studies. The software integrates six modules into two complementary workflows.
+MS-Exposome v1.0 was developed to facilitate the structural annotation of unknown compounds in high-resolution mass spectrometry (HRMS) studies. The software provides six modules for GC–EI HRMS and LC–ESI HRMS analysis.
 
-- **Compound-to-MS** comprises two modules for GC–EI HRMS. One predicts electron ionization (EI) mass spectra from chemical structures, and the other predicts gas chromatographic retention indices from the same structures.
-- **MS-to-Compound** comprises four modules for LC–ESI HRMS. Suspect screening, molecular networking, network annotation propagation, and analogue searching provide complementary evidence for candidate structures and potential modification sites.
+- **GC–EI HRMS** · Two modules independently predict electron ionization (EI) mass spectra and gas chromatographic retention indices. The results can be combined in a custom spectral library.
+- **LC–ESI HRMS** · Four modules support suspect screening, molecular networking, network annotation propagation, and analogue searching.
 
 Each module can be run independently through the [graphical interface](docs/images/overview-en.png) without programming expertise. Methods saved in the desktop application can also be run from the command line for batch processing and reproducible analysis.
 
-## Compound-to-MS · GC–EI HRMS
+## GC–EI HRMS
 
-For gas chromatography with electron ionization (GC–EI), predicted spectra and retention indices can extend library coverage to compounds that lack experimental reference spectra. Both modules accept a single SMILES string or multiple structures in CSV or SDF format.
+Predicted EI spectra extend GC–MS library coverage to compounds that lack experimental reference spectra. Retention indices provide complementary chromatographic evidence for candidate evaluation. Both modules accept a single SMILES string or multiple structures in CSV or SDF format.
 
 ### [EI mass spectrum prediction](docs/Manual-en.md#section-3)
 
-RDKit calculates a molecular fingerprint for each input structure. The neural electron ionization mass spectrometry (NEIMS) model uses this fingerprint to predict relative ion intensities at nominal *m/z* values.
+This module predicts an EI mass spectrum from a chemical structure (*Compound-to-MS*). RDKit calculates a molecular fingerprint for each input structure. The neural electron ionization mass spectrometry (NEIMS) model uses this fingerprint to predict relative ion intensities at nominal *m/z* values.
 
 ### [Retention index prediction](docs/Manual-en.md#section-4)
 
@@ -25,13 +25,15 @@ The multimodal model developed by Matyushin and Buryak estimates the retention i
 
 *Combined EI and RI predictions for the [three-compound example](docs/gc-example.md). The selected entry displays the molecular structure and its predicted EI spectrum.*
 
-## MS-to-Compound · LC–ESI HRMS
+## LC–ESI HRMS
 
 For liquid chromatography with electrospray ionization (LC–ESI), suspect screening evaluates a predefined list of compounds. Molecular networking and analogue analysis extend the search to structurally related compounds beyond that list.
 
 ### [Suspect screening](docs/Manual-en.md#section-5)
 
-The patRoon workflow supports feature detection, alignment, and grouping with algorithms including OpenMS and XCMS. Matching measured precursor masses against a suspect list identifies features of interest. GenForm or SIRIUS can assign candidate molecular formulas. For features with tandem mass spectra (MS/MS), structural annotation is based on spectral library matching, MetFrag, or CSI:FingerID.
+The patRoon workflow supports feature detection, alignment, and grouping with algorithms including OpenMS and XCMS. Matching measured precursor masses against a suspect list identifies features of interest. GenForm or SIRIUS can assign candidate molecular formulas.
+
+For features with tandem mass spectra (MS/MS), candidate chemical structures can be inferred from the observed spectra (*MS-to-Compound*). MS-Exposome supports spectral library matching and candidate evaluation with MetFrag or CSI:FingerID.
 
 ### [Molecular networking with GNPS](docs/Manual-en.md#section-6)
 

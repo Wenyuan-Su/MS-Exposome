@@ -2,20 +2,20 @@
 
 [**下载 Windows x64 版 v1.0**](https://github.com/Wenyuan-Su/MS-Exposome/releases/download/v1.0/MS-Exposome-v1.0-Windows-x64.zip) · [中文使用手册](docs/Manual-zh.md) · [视频教程（英文）](https://github.com/Wenyuan-Su/MS-Exposome/releases/download/v1.0/MS-Exposome-Tutorial.mp4) · [版本说明](https://github.com/Wenyuan-Su/MS-Exposome/releases/tag/v1.0) · [English](README.md)
 
-MS-Exposome v1.0 用于高分辨质谱（HRMS）分析中未知化合物的结构注释。软件将六个功能模块整合为两条互补的分析流程。
+MS-Exposome v1.0 用于高分辨质谱（HRMS）分析中未知化合物的结构注释。软件面向 GC–EI HRMS 和 LC–ESI HRMS 分析，提供六个功能模块。
 
-- **Compound-to-MS（从化合物结构到质谱）** 面向 GC–EI HRMS 分析。两个模块以相同的化合物结构为输入，分别预测电子电离（EI）质谱图和气相色谱保留指数。
-- **MS-to-Compound（从质谱到化合物结构）** 面向 LC–ESI HRMS 分析。疑似筛查、分子网络构建、网络注释传播和结构类似物检索四个模块为候选结构评估和潜在修饰位点推断提供互补证据。
+- **GC–EI HRMS**　两个模块分别预测电子电离（EI）质谱图和气相色谱保留指数。两类预测结果可合并为定制谱库。
+- **LC–ESI HRMS**　四个模块分别用于疑似筛查、分子网络构建、网络注释传播和结构类似物检索。
 
 各模块均可通过[图形界面](docs/images/overview-zh.png)独立运行，无需编程。图形界面保存的方法文件也可在命令行中调用，用于批量处理和分析复现。
 
-## Compound-to-MS · GC–EI HRMS
+## GC–EI HRMS
 
-在气相色谱–电子电离高分辨质谱分析中，预测 EI 谱图和保留指数可将缺少实验参考谱图的化合物纳入谱库。两个模块均支持以 SMILES 字符串输入单个分子结构，或通过 CSV、SDF 文件批量导入结构。
+借助预测的 EI 质谱图，缺少实验参考谱图的化合物也可纳入 GC–MS 谱库。保留指数则为候选化合物的筛选提供色谱依据。两个模块均支持以 SMILES 字符串输入单个分子结构，或通过 CSV、SDF 文件批量导入结构。
 
 ### [EI 质谱图预测](docs/Manual-zh.md#section-3)
 
-RDKit 根据分子结构计算分子指纹。基于神经网络的电子电离质谱预测模型（NEIMS）以分子指纹为输入，预测各整数质荷比（*m/z*）处的离子相对强度。
+该模块根据化合物的分子结构预测 EI 质谱图（Compound-to-MS）。RDKit 根据输入结构计算分子指纹，神经网络模型 NEIMS 以此预测各整数质荷比（*m/z*）处的离子相对强度。
 
 ### [保留指数预测](docs/Manual-zh.md#section-4)
 
@@ -25,13 +25,15 @@ Matyushin 和 Buryak 开发的多模态模型根据分子结构和选定的色�
 
 *[三个示例化合物](docs/gc-example.md)的 EI 谱图和保留指数预测结果。表格下方显示选中化合物的分子结构及预测 EI 谱图。*
 
-## MS-to-Compound · LC–ESI HRMS
+## LC–ESI HRMS
 
 在液相色谱–电喷雾电离高分辨质谱分析中，疑似筛查以预先建立的化合物名单为检索范围。分子网络和结构类似物分析可进一步考察名单以外的相关化合物。
 
 ### [疑似筛查](docs/Manual-zh.md#section-5)
 
-基于 patRoon 的分析流程支持采用 OpenMS、XCMS 等算法进行特征提取、对齐与分组。将实测前体离子的精确质量与疑似名单进行匹配，筛选出感兴趣的特征。GenForm 或 SIRIUS 可进一步推断候选分子式。对于具有串联质谱（MS/MS）数据的特征，可通过谱库匹配、MetFrag 或 CSI:FingerID 进行候选结构注释。
+基于 patRoon 的分析流程支持采用 OpenMS、XCMS 等算法进行特征提取、对齐与分组。将实测前体离子的精确质量与疑似名单进行匹配，筛选出感兴趣的特征。GenForm 或 SIRIUS 可进一步推断候选分子式。
+
+对于具有串联质谱（MS/MS）数据的特征，可根据实测谱图推断候选化合物结构（MS-to-Compound）。软件支持与参考谱库进行匹配，也可通过 MetFrag 或 CSI:FingerID 评估候选结构。
 
 ### [分子网络构建（GNPS）](docs/Manual-zh.md#section-6)
 
