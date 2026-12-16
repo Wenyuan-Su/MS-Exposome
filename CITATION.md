@@ -1,0 +1,21 @@
+# MS-Exposome v1.0 software and data attribution
+
+Report the release and the versions of the components used for each analysis. Public examples are distinct from experimental results. Model-based rankings and predicted EI spectra alone cannot establish compound identity.
+
+| Component | Attribution and license information |
+| --- | --- |
+| NEIMS | [Wei et al.](https://doi.org/10.1021/acscentsci.9b00085), [upstream implementation and model instructions](https://github.com/brain-research/deep-molecular-massspec). The Windows x64 kit includes the CPU backend and pretrained checkpoint in `models/neims/massspec_weights/`. The Apache 2.0 notice for the upstream source code is preserved in `third_party/NEIMS/LICENSE`. Consult the model provider about terms for redistributing the pretrained weights. |
+| TensorFlow CPU and Python | Private inference environment. Dependency versions and notices are in setup and in the runtime package directories. This legacy interpreter is used for model inference only. |
+| RI | [Matyushin and Buryak](https://doi.org/10.1109/ACCESS.2020.3045047), [release data](https://doi.org/10.6084/m9.figshare.12651680.v2). The Windows kit includes the original Java implementation, model weights, corresponding sources and third-party notices under models/ri. |
+| patRoon | [Project](https://github.com/rickhelmus/patRoon), official 3.1.0 Windows bundle and patRoonData demonstration data. Cite the algorithms selected in the individual analysis. |
+| SIRIUS | [SIRIUS documentation](https://v6.docs.sirius-ms.io/). Web-service and license conditions apply to CSI:FingerID. Users sign in with their own account. |
+| MetFrag | [MetFrag project](https://ipb-halle.github.io/MetFrag/). Record the database, adducts, version, retrieval tolerance, fragment filters and scores. |
+| MZmine | [Official MZmine 4.9.14 release](https://github.com/mzmine/mzmine/releases/tag/v4.9.14). Obtain it from the official source, subject to the applicable terms. |
+| GNPS | [Feature-based molecular networking](https://ccms-ucsd.github.io/GNPSDocumentation/featurebasedmolecularnetworking/). Record the original task and network parameters. |
+| ChemWalker | [Source](https://github.com/computational-chemical-biology/ChemWalker). Its BSD license is retained in third_party/ChemWalker. |
+| ModiFinder | [ModiFinder paper](https://doi.org/10.1021/jasms.4c00061) and [UCR Academic Software License](https://github.com/Wang-Bioinformatics-Lab/ModiFinder_base/blob/main/LICENSE.md). The default local, pairwise implementation follows the [GNPS2 ModiFinder application](https://apps.gnps2.org/modifinder). The native mode supports separately installed ModiFinder 1.5.6. The software used in this research was created by Mohammad Reza Zare Shahneh and colleagues at UC Riverside. © 2024 UCR. |
+| Glutathione and S-hexylglutathione spectra | GNPS-MSMLS accessions CCMSLIB00005464443 and CCMSLIB00005464589 (positive), CCMSLIB00005464365 and CCMSLIB00005464511 (negative). See the [GNPS-MSMLS spectral library](https://external.gnps2.org/gnpslibrary/GNPS-MSMLS.mgf) and [GNPS spectral library terms](https://ccms-ucsd.github.io/GNPSDocumentation/browselibraries/#license). Acquisition details and the source records are documented with the example. |
+| Additional theophylline/caffeine spectra | CC BY MassBank records [MSBNK-LCSB-LU111804](https://massbank.eu/MassBank/RecordDisplay?id=MSBNK-LCSB-LU111804) and [MSBNK-LCSB-LU119902](https://massbank.eu/MassBank/RecordDisplay?id=MSBNK-LCSB-LU119902). Cite the [reference spectra study](https://doi.org/10.1039/D3EM00181D). The conversion to MGF retains the published precursor masses and fragment peaks. |
+| micromamba, Conda dependencies and optional tools | Version and checksum records are in setup/bootstrap, setup/offline and the external tools manifest. Individual dependencies and datasets retain their own notices and terms. |
+
+The data provider authorized inclusion of the complete M1S01 positive and negative acquisitions and the minimum reproducible data for network component 6164. The provenance records under `examples/study` identify the files and methods. The bundled candidate subset applies to this component. No personal credentials are included. Third-party model and software terms remain separate from the study data.
