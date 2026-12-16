@@ -36,7 +36,7 @@
 
 Extract the entire distribution to a writable folder on 64-bit Windows. Launch `MS-Exposome-EN.exe` for English, `MS-Exposome.exe` for Chinese, or `MS-ExposomeCLI.exe` for scripts. Open the program from the extracted folder. Use a new extraction folder when updating and retain existing projects.
 
-The launcher creates a private Python 3.11 environment from the included runtime. Python, R and Anaconda do not need to be preinstalled. In Tools and Environment, install or locate the engines needed for your workflows. Allow disk space for the archive, its extracted contents, the private environment, optional tools and study results.
+The launcher creates a private Python 3.11 environment from the included runtime. Python, R and Anaconda do not need to be preinstalled. In Tools and Environment, install or locate the engines required by the selected modules. Allow disk space for the archive, its extracted contents, the private environment, optional tools and study results.
 
 | Workflow | Requirements and first use |
 | --- | --- |
@@ -53,7 +53,7 @@ The launcher creates a private Python 3.11 environment from the included runtime
 .\MS-ExposomeCLI.exe --settings
 ~~~
 
-Use the official MZmine and SIRIUS sign-in windows with your own account. The originating tools manage credentials. If the local SIRIUS projects service denies access, review sign-in and project access in the official window before retrying. Computation runs through command-line engines. SIRIUS feature detection and online CSI:FingerID structure annotation are separate operations. Check service access and the permitted data-submission scope before enabling online computation.
+MZmine and SIRIUS manage individual account credentials through their respective sign-in windows. If the local SIRIUS projects service denies access, review sign-in and project access in the official window before retrying. Computation runs through command-line engines. SIRIUS feature detection and online CSI:FingerID structure annotation are separate operations. Check service access and the permitted data-submission scope before enabling online computation.
 
 <a name="section-2"></a>
 
@@ -177,7 +177,7 @@ Features to Annotate applies to formula and structure annotation. The default su
 | SIRIUS | Select SIRIUS formulas or CSI:FingerID to set a formula range. Blank uses the SIRIUS defaults. A supplied range defines the full permitted element set, e.g. C1-50H0-100N0-10O0-20. Include chlorine, sulfur or other elements explicitly to allow them. |
 | CSI:FingerID | Choose the SIRIUS default, BIO, PubChem or other searchable structure databases. Enter multiple IDs separated by commas. Register any custom database with the current SIRIUS installation first. To search the same structures as PubChemLite, import those structures into SIRIUS and select their database ID. The MetFrag CSV is not automatically used by CSI:FingerID. |
 
-Saving or loading a method sends no spectra. Sign in with your own SIRIUS account and authorize transmission before submitting an annotation job. Supply the authorization flag when replaying a saved method from the CLI.
+Saving or loading a method sends no spectra. An online annotation job requires sign-in to an individual SIRIUS account and authorization to transmit the data. Supply the authorization flag when replaying a saved method from the CLI.
 
 ~~~powershell
 .\MS-ExposomeCLI.exe run --method examples/methods/patroon-sirius-csi.json --allow-sirius-web --out results/csi-pubchem

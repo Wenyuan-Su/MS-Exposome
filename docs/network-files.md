@@ -1,6 +1,6 @@
 # GNPS result inputs and ChemWalker propagation / GNPS 结果文件与网络重排
 
-**Load Example / 加载示例** opens the [study example](study-example.md) from task `b726d469e05f4262ab18fd6b6fe1e2b9`. With your own data, select the MGF, edges and database files or import a GNPS result directory or ZIP. Link spectra and network inputs from the same job and supply a local candidate database.
+**Load Example / 加载示例** opens the [study example](study-example.md) from task `b726d469e05f4262ab18fd6b6fe1e2b9`. Other datasets can be imported as individual files, a GNPS results directory, or a ZIP archive. Spectra and network edges must come from the same job. Candidate retrieval requires a local database.
 
 | Desktop input / 桌面输入 | Download or source / 下载来源 | Interpretation / 用途 |
 | --- | --- | --- |
@@ -10,7 +10,7 @@
 | Verified Seed Structures | [DB_result/](https://gnps.ucsd.edu/ProteoSAFe/DownloadResultFile?task=b726d469e05f4262ab18fd6b6fe1e2b9&block=main&file=DB_result/) | Review the library hit and structure before adding the matching node ID with InChI or SMILES to a seed table. 谱库匹配结果只是核验证据，不能直接当作种子表。 |
 | MetFrag Candidate Database | Local MetFrag LocalCSV | The local candidate database is supplied separately. Provide Identifier, SMILES, InChI, MolecularFormula and MonoisotopicMass. 桌面默认从网络分支工具设置读取，不依赖 patRoon。 |
 
-Use the links for this job or replace the task ID with your own. Access and availability depend on the originating GNPS service. The distributed study example does not require a download or GNPS login.
+The links refer to the example job. For other jobs, the task ID in each link must match the corresponding GNPS submission. Access and availability depend on the originating GNPS service. The distributed study example does not require a download or GNPS login.
 
 **Rerank All Nodes** processes nodes connected by non-self spectral edges in the supplied input. The scope preview displays the input component and networked-node counts and the number of nodes selected. The study example contains only component 6164. Supply the full GNPS network to cover all of its components. Isolated entries are listed in node-summary.csv. **Rerank a Target Node** follows the complete connected component of one target ID and focuses the result viewer on that target. An isolated target can return MetFrag evidence without propagation. Assume a missing adduct only with explicit permission and compatible ion-mode evidence.
 

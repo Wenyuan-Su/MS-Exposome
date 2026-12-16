@@ -1,62 +1,77 @@
 # MS-Exposome
 
-**Mass spectrometry workflows for chemical exposome research**
+[**Download v1.0 for Windows x64**](https://github.com/Wenyuan-Su/MS-Exposome/releases/download/v1.0/MS-Exposome-v1.0-Windows-x64.zip) · [User guide](docs/Manual-en.md) · [Video tutorial](https://github.com/Wenyuan-Su/MS-Exposome/releases/download/v1.0/MS-Exposome-Tutorial.mp4) · [Release notes](https://github.com/Wenyuan-Su/MS-Exposome/releases/tag/v1.0) · [中文说明](README.zh-CN.md)
 
-[**Download v1.0 for Windows x64**](https://github.com/Wenyuan-Su/MS-Exposome/releases/download/v1.0/MS-Exposome-v1.0-Windows-x64.zip) · [Release notes](https://github.com/Wenyuan-Su/MS-Exposome/releases/tag/v1.0) · [Video tutorial](https://github.com/Wenyuan-Su/MS-Exposome/releases/download/v1.0/MS-Exposome-Tutorial.mp4) · [User guide](docs/Manual-en.md) · [中文说明](README.zh-CN.md)
+MS-Exposome v1.0 was developed to facilitate the structural annotation of unknown compounds in high-resolution mass spectrometry (HRMS) studies. The software integrates six modules into two complementary workflows.
 
-MS-Exposome brings GC–MS library generation and LC–HRMS suspect screening into one Windows application. Starting from molecular structures, you can predict electron ionization (EI) spectra and retention indices and combine them in an MSP library. Starting from LC–HRMS data, you can screen a suspect list, inspect fragment evidence, and compare candidate rankings across a molecular network.
+- **Compound-to-MS** comprises two modules for GC–EI HRMS. One predicts electron ionization (EI) mass spectra from chemical structures, and the other predicts gas chromatographic retention indices from the same structures.
+- **MS-to-Compound** comprises four modules for LC–ESI HRMS. Suspect screening, molecular networking, network annotation propagation, and analogue searching provide complementary evidence for candidate structures and potential modification sites.
 
-The desktop application and command-line interface share the same analysis methods. You can configure a workflow interactively, save its settings, and rerun it from PowerShell.
+Each module can be run independently through the [graphical interface](docs/images/overview-en.png) without programming expertise. Methods saved in the desktop application can also be run from the command line for batch processing and reproducible analysis.
 
-![Predicted EI spectrum and molecular structure for the first compound in the three-compound example](docs/images/gc-ei-result-en.png)
+## Compound-to-MS · GC–EI HRMS
 
-*The included GC example produces three predicted spectra. Selecting a row displays the compound structure and its spectrum at nominal m/z.*
+For gas chromatography with electron ionization (GC–EI), predicted spectra and retention indices can extend library coverage to compounds that lack experimental reference spectra. Both modules accept a single SMILES string or multiple structures in CSV or SDF format.
 
-## Getting started
+### [EI mass spectrum prediction](docs/Manual-en.md#section-3)
 
-1. **Download the [Windows ZIP](https://github.com/Wenyuan-Su/MS-Exposome/releases/download/v1.0/MS-Exposome-v1.0-Windows-x64.zip)** (1.08 GiB). A [SHA-256 checksum](https://github.com/Wenyuan-Su/MS-Exposome/releases/download/v1.0/MS-Exposome-v1.0-Windows-x64.zip.sha256) is available for verification. GitHub’s automatic source archives contain the documentation only.
-2. **Extract the entire archive** to a new writable folder, such as `D:\MS-Exposome`. Keep the directory structure intact.
-3. **Start the application.** Open `MS-Exposome-EN.exe` for English or `MS-Exposome.exe` for Chinese. The first launch creates a dedicated Python 3.11 environment from the bundled packages.
-4. **Create a project** and choose a workflow. Open **Tools and Environment** to install or locate any [additional components](docs/Manual-en.md#section-1) required for that workflow.
+RDKit calculates a molecular fingerprint for each input structure. The neural electron ionization mass spectrometry (NEIMS) model uses this fingerprint to predict relative ion intensities at nominal *m/z* values.
 
-**System requirements**
+### [Retention index prediction](docs/Manual-en.md#section-4)
 
-Windows 10 or 11 (64-bit), .NET Framework 4.x, and at least 3 GiB for the extracted files, base environment, and cache. Allow additional space for the ZIP, optional tools, and study data. You do not need to install Python or Anaconda separately.
+The multimodal model developed by Matyushin and Buryak estimates the retention index (RI) from the molecular structure and the selected stationary phase. MS-Exposome pairs the predicted RI and EI spectrum by compound identifier to construct a custom library in MSP format.
 
-### Try the three-compound GC example
+![Predicted EI spectra and retention indices for three compounds, with the structure and spectrum of the selected compound](docs/images/gc-result-en.png)
 
-The Windows release includes the NEIMS CPU backend and pretrained weights. EI prediction requires an AVX-capable x64 processor and the Microsoft Visual C++ x64 runtime. It runs without a GPU or a separate model download.
+*Combined EI and RI predictions for the [three-compound example](docs/gc-example.md). The selected entry displays the molecular structure and its predicted EI spectrum.*
 
-In **GC–EI Mass Spectrum Prediction**, select **Batch Structures**, choose **Load Example**, and run the prediction. Alternatively, open PowerShell in the extracted folder and run the same example with a fresh output directory.
+## MS-to-Compound · LC–ESI HRMS
+
+For liquid chromatography with electrospray ionization (LC–ESI), suspect screening evaluates a predefined list of compounds. Molecular networking and analogue analysis extend the search to structurally related compounds beyond that list.
+
+### [Suspect screening](docs/Manual-en.md#section-5)
+
+The patRoon workflow supports feature detection, alignment, and grouping with algorithms including OpenMS and XCMS. Matching measured precursor masses against a suspect list identifies features of interest. GenForm or SIRIUS can assign candidate molecular formulas. For features with tandem mass spectra (MS/MS), structural annotation is based on spectral library matching, MetFrag, or CSI:FingerID.
+
+### [Molecular networking with GNPS](docs/Manual-en.md#section-6)
+
+MZmine processes centroided mzML files and exports a quantification table of all aligned features and an MGF file of representative MS/MS spectra. Shared feature identifiers link each spectrum to its quantitative measurements. Network construction takes place on the GNPS platform after submission of the exported files.
+
+### [Network annotation propagation with ChemWalker](docs/Manual-en.md#section-8)
+
+The network module runs an independent MetFrag search for each eligible spectrum. MetFrag ranks candidate structures by comparing predicted fragments with observed fragment ions. ChemWalker uses a random walk to rerank these structures based on two measures of similarity. Spectral similarity relates connected nodes, while structural similarity relates their candidate molecules. Verified structures can serve as seeds, allowing evidence to propagate beyond immediate neighbors within a connected component.
+
+In the absence of verified seeds, the first eligible candidate at each participating node initializes the random walk. The [network example](docs/study-example.md) compares the original MetFrag rankings with ChemWalker rankings obtained with and without a verified seed.
+
+### [Analogue searching with ModiFinder](docs/Manual-en.md#section-9)
+
+ModiFinder compares the MS/MS spectrum of an unknown analogue with that of a structurally related reference compound. Fragment ions are matched at the same *m/z* or after adjustment for the precursor mass difference. Mapping the matched fragments onto the reference structure yields an atom-level ranking of potential modification sites.
+
+This approach supports the investigation of analogues absent from the candidate database. The [glutathione example](docs/images/gnps2-result-en.png) shows the aligned spectra and the site ranking on the reference structure.
+
+## Windows distribution
+
+The [v1.0 archive](https://github.com/Wenyuan-Su/MS-Exposome/releases/download/v1.0/MS-Exposome-v1.0-Windows-x64.zip) (1.08 GiB) includes the desktop application, command-line interface, NEIMS CPU backend and pretrained weights, RI models, example datasets, source files, and offline manuals. A [SHA-256 checksum](https://github.com/Wenyuan-Su/MS-Exposome/releases/download/v1.0/MS-Exposome-v1.0-Windows-x64.zip.sha256) is available for verification. GitHub’s automatic source archives contain only the repository documentation.
+
+| Component | Requirements and configuration |
+| --- | --- |
+| Operating system | 64-bit Windows 10 or 11 with .NET Framework 4.x |
+| Storage | At least 3 GiB for the extracted application, base environment, and cache. The ZIP, optional tools, and analysis data require additional space. |
+| Installation | The entire ZIP must be extracted to a writable folder. The first launch creates a dedicated Python 3.11 environment from the bundled packages. |
+| Launchers | `MS-Exposome-EN.exe` (English), `MS-Exposome.exe` (Chinese), and `MS-ExposomeCLI.exe` (command line) |
+| EI prediction | An AVX-capable x64 processor and the Microsoft Visual C++ x64 runtime. No GPU or additional model download is required. |
+| Other components | **Tools and Environment** manages the [external tools required by each module](docs/Manual-en.md#section-1). |
+
+## Reproducibility and citation
+
+The following PowerShell command runs the three-compound EI prediction method from the extracted application directory. Each run requires a new output directory.
 
 ```powershell
 .\MS-ExposomeCLI.exe run --method examples/methods/gc-ei-batch.json --out results/ei-batch
 ```
 
-Open `results/ei-batch/ei.msp` and compare it with `examples/gc/expected/ei.msp`. The reference file contains three records with 103, 71, and 81 peaks, respectively. To add retention indices, follow the [GC library example](docs/gc-example.md).
+The output file `results/ei-batch/ei.msp` corresponds to the reference file `examples/gc/expected/ei.msp`, which contains three spectra with 103, 71, and 81 peaks, respectively.
 
-## Workflows
+Reproduction of an analysis requires the [software version](https://github.com/Wenyuan-Su/MS-Exposome/releases/tag/v1.0), saved method, component and database versions, and acquisition conditions. [CITATION.md](CITATION.md) lists the original publications, data sources, and third-party terms. Predicted spectra, retention indices, and candidate rankings provide evidence for annotation. Confirmation of compound identity requires independent evidence.
 
-| Workflow | Starting material | Results |
-| --- | --- | --- |
-| [GC–EI spectrum prediction](docs/Manual-en.md#section-3) | A SMILES string or a CSV/SDF structure collection | Predicted EI spectra in MSP format |
-| [GC retention index prediction](docs/Manual-en.md#section-4) | Structures and a stationary phase | Predicted indices and an optional combined EI–RI library |
-| [LC–HRMS suspect screening](docs/Manual-en.md#section-5) | Sample manifest, suspect list, optional blanks and databases | Feature tables, suspect matches, molecular formulas, and candidate structures |
-| [Molecular networking with GNPS](docs/Manual-en.md#section-6) | Centroided mzML files and optional sample metadata | A quantitative feature table and MS/MS spectra for submission to GNPS |
-| [Network annotation with ChemWalker](docs/Manual-en.md#section-8) | Spectra, network edges, a candidate database, and optional verified seeds | MetFrag and ChemWalker rankings for each node |
-| [Analogue analysis with ModiFinder](docs/Manual-en.md#section-9) | A reference structure and two MS/MS spectra | Aligned spectra and ranked candidate modification sites |
-
-The [study examples](docs/study-example.md) illustrate two independent tasks. One exports positive- and negative-ion acquisitions for GNPS. The other uses a five-node network to compare candidate rankings with and without a verified seed.
-
-## Documentation
-
-- **Desktop** · [User guide](docs/Manual-en.md) · [Project overview](docs/images/overview-en.png) · [English video tutorial, MP4](https://github.com/Wenyuan-Su/MS-Exposome/releases/download/v1.0/MS-Exposome-Tutorial.mp4)
-- **Methods** · [Algorithms and input formats](docs/ALGORITHMS.md) · [MZmine export](docs/mzmine.md) · [Network files](docs/network-files.md)
-- **Automation** · [Command-line reference](docs/CLI.md) · [Reproducibility](docs/Manual-en.md#section-10)
-- **Offline** · Open `Manual-en.html` or `Manual-zh.html` in the extracted folder. The Windows archive also includes the Python, R, and launcher source files.
-
-## Citation and reproducibility
-
-When reporting an analysis, cite [MS-Exposome v1.0 for Windows x64](https://github.com/Wenyuan-Su/MS-Exposome/releases/tag/v1.0) and the methods and datasets you used. Record the method file, component versions, database releases, and relevant instrument settings. [CITATION.md](CITATION.md) lists the original publications, data sources, and third-party terms.
-
-Predicted spectra, retention indices, and candidate rankings support annotation. Compound identification requires independent evidence.
+[Algorithms and input formats](docs/ALGORITHMS.md) · [Command-line reference](docs/CLI.md) · [MZmine export](docs/mzmine.md) · [Network inputs](docs/network-files.md)
