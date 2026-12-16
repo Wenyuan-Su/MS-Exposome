@@ -7,7 +7,9 @@ MS-Exposome v1.0 用于高分辨质谱（HRMS）分析中未知化合物的结�
 - **GC–EI HRMS**　两个模块分别预测电子电离（EI）质谱图和气相色谱保留指数。两类预测结果可合并为定制谱库。
 - **LC–ESI HRMS**　四个模块分别用于疑似筛查、分子网络构建、网络注释传播和结构类似物检索。
 
-各模块均可通过[图形界面](docs/images/overview-zh.png)独立运行，无需编程。图形界面保存的方法文件也可在命令行中调用，用于批量处理和分析复现。
+各模块均可从项目工作台独立启动，无需编程。桌面程序保存的方法文件也可在命令行中调用，用于批量处理和分析复现。
+
+![MS-Exposome 项目工作台，包含六个 GC 和 LC 分析模块及示例项目入口](docs/images/overview-zh.png)
 
 ## GC–EI HRMS
 
@@ -23,7 +25,7 @@ Matyushin 和 Buryak 开发的多模态模型根据分子结构和选定的色�
 
 ![三个示例化合物的预测保留指数及 EI 谱图，选中条目下方显示对应的分子结构与谱图](docs/images/gc-result-zh.png)
 
-*[三个示例化合物](docs/gc-example.md)的 EI 谱图和保留指数预测结果。表格下方显示选中化合物的分子结构及预测 EI 谱图。*
+*[示例谱库](docs/gc-example.md)列出了三个化合物的预测保留指数和谱峰数。表格下方显示选中化合物的分子结构及预测 EI 谱图。*
 
 ## LC–ESI HRMS
 
@@ -35,6 +37,10 @@ Matyushin 和 Buryak 开发的多模态模型根据分子结构和选定的色�
 
 对于具有串联质谱（MS/MS）数据的特征，可根据实测谱图推断候选化合物结构（MS-to-Compound）。软件支持与参考谱库进行匹配，也可通过 MetFrag 或 CSI:FingerID 评估候选结构。
 
+![疑似筛查参数设置，采用 OpenMS 提取和对齐特征、SIRIUS 推断分子式、CSI:FingerID 注释结构](docs/images/lc-annotation-zh.png)
+
+*本例仅对命中疑似名单且具有 MS/MS 谱图的特征进行后续分析，由 SIRIUS 推断分子式，再由 CSI:FingerID 注释候选结构。*
+
 ### [分子网络构建（GNPS）](docs/Manual-zh.md#section-6)
 
 MZmine 处理质心化的 mzML 文件，生成包含全部对齐特征的定量表，并将可用的代表性 MS/MS 谱图导出为 MGF 文件。两个文件通过唯一的特征标识符关联，使每张谱图均可追溯至对应的定量信息。文件提交至 GNPS 平台后，由该平台构建分子网络。
@@ -45,11 +51,19 @@ MZmine 处理质心化的 mzML 文件，生成包含全部对齐特征的定量�
 
 无可用核验种子时，算法以各参与节点的首个合格候选结构初始化随机游走。[分子网络示例](docs/study-example.md)保留了 MetFrag 原始排名，可与有、无核验种子时的 ChemWalker 重排结果分别对照。
 
+![节点 88874 的候选结构排序结果，方框标出 MetFrag 原始排名、ChemWalker 重排后的排名及名次变化](docs/images/chemwalker-rankings-en.png)
+
+*在节点 88874 的 213 个候选结构中，编号为 14637316 的结构在 MetFrag 初始排序中并列第 24 位。引入一个经核验的种子节点后，ChemWalker 将其排在第 1 位。*
+
 ### [结构类似物检索（ModiFinder）](docs/Manual-zh.md#section-9)
 
 ModiFinder 将未知类似物的 MS/MS 谱图与结构已知的参考化合物谱图对齐。碎片离子可按相同的 *m/z* 直接匹配，也可根据前体离子的质量差进行位移匹配。将匹配碎片映射到参考化合物的分子结构后，可按潜在修饰位点的得分对各原子排序。
 
-该方法可用于分析候选数据库尚未收录的结构类似物。[谷胱甘肽与 S-己基谷胱甘肽示例](docs/images/gnps2-result-zh.png)展示了谱图对齐结果及参考结构上各潜在修饰位点的排名。
+该方法可用于分析候选数据库尚未收录的结构类似物。
+
+![ModiFinder 在谷胱甘肽结构上标出潜在修饰位点，右侧为原子排名，下方为对齐的 MS/MS 镜像谱](docs/images/gnps2-result-zh.png)
+
+*[GNPS2 示例](docs/Manual-zh.md#section-9)中，镜像谱上方为谷胱甘肽，下方为 S-己基谷胱甘肽。红色和蓝色分别表示位移匹配和无位移匹配的碎片峰。*
 
 ## Windows 发行包
 

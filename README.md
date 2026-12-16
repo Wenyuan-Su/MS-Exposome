@@ -7,7 +7,9 @@ MS-Exposome v1.0 was developed to facilitate the structural annotation of unknow
 - **GC–EI HRMS** · Two modules independently predict electron ionization (EI) mass spectra and gas chromatographic retention indices. The results can be combined in a custom spectral library.
 - **LC–ESI HRMS** · Four modules support suspect screening, molecular networking, network annotation propagation, and analogue searching.
 
-Each module can be run independently through the [graphical interface](docs/images/overview-en.png) without programming expertise. Methods saved in the desktop application can also be run from the command line for batch processing and reproducible analysis.
+Each module can be run independently from the project overview without programming. Methods saved in the desktop application can also be run from the command line for batch processing and reproducible analysis.
+
+![MS-Exposome project overview with the six GC and LC modules and access to example projects](docs/images/overview-en.png)
 
 ## GC–EI HRMS
 
@@ -23,7 +25,7 @@ The multimodal model developed by Matyushin and Buryak estimates the retention i
 
 ![Predicted EI spectra and retention indices for three compounds, with the structure and spectrum of the selected compound](docs/images/gc-result-en.png)
 
-*Combined EI and RI predictions for the [three-compound example](docs/gc-example.md). The selected entry displays the molecular structure and its predicted EI spectrum.*
+*The [three-compound library](docs/gc-example.md) lists predicted retention indices and peak counts. The selected structure and its predicted EI spectrum appear below the table.*
 
 ## LC–ESI HRMS
 
@@ -35,6 +37,10 @@ The patRoon workflow supports feature detection, alignment, and grouping with al
 
 For features with tandem mass spectra (MS/MS), candidate chemical structures can be inferred from the observed spectra (*MS-to-Compound*). MS-Exposome supports spectral library matching and candidate evaluation with MetFrag or CSI:FingerID.
 
+![Suspect screening settings with OpenMS for feature detection and alignment, SIRIUS for molecular formulas, and CSI:FingerID for structure annotation](docs/images/lc-annotation-en.png)
+
+*In this example, only suspect hits with MS/MS spectra proceed to molecular formula assignment with SIRIUS and structure annotation with CSI:FingerID.*
+
 ### [Molecular networking with GNPS](docs/Manual-en.md#section-6)
 
 MZmine processes centroided mzML files and exports a quantification table of all aligned features and an MGF file of representative MS/MS spectra. Shared feature identifiers link each spectrum to its quantitative measurements. Network construction takes place on the GNPS platform after submission of the exported files.
@@ -45,11 +51,19 @@ The network module runs an independent MetFrag search for each eligible spectrum
 
 In the absence of verified seeds, the first eligible candidate at each participating node initializes the random walk. The [network example](docs/study-example.md) compares the original MetFrag rankings with ChemWalker rankings obtained with and without a verified seed.
 
+![Candidate rankings for node 88874 with the original MetFrag rank, the ChemWalker rank, and the change in rank highlighted](docs/images/chemwalker-rankings-en.png)
+
+*At node 88874, candidate 14637316 tied for 24th in the MetFrag ranking. With one verified seed, ChemWalker ranked it first among 213 candidates.*
+
 ### [Analogue searching with ModiFinder](docs/Manual-en.md#section-9)
 
 ModiFinder compares the MS/MS spectrum of an unknown analogue with that of a structurally related reference compound. Fragment ions are matched at the same *m/z* or after adjustment for the precursor mass difference. Mapping the matched fragments onto the reference structure yields an atom-level ranking of potential modification sites.
 
-This approach supports the investigation of analogues absent from the candidate database. The [glutathione example](docs/images/gnps2-result-en.png) shows the aligned spectra and the site ranking on the reference structure.
+This approach supports the investigation of analogues absent from the candidate database.
+
+![ModiFinder scores potential modification sites on glutathione and displays the aligned MS/MS spectra in a mirror plot](docs/images/gnps2-result-en.png)
+
+*The [GNPS2 example](docs/Manual-en.md#section-9) compares glutathione (upper spectrum) with S-hexylglutathione (lower spectrum). Red and blue peaks indicate shifted and unshifted matches, respectively.*
 
 ## Windows distribution
 
